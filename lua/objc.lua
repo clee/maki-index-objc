@@ -24,7 +24,17 @@ return function(_U)
 
   return {
     import_separator = ".",
-    scopes = { preproc_ifdef = true, preproc_if = true, linkage_specification = true, declaration_list = true },
+    scopes = {
+      preproc_ifdef = true,
+      preproc_if = true,
+      linkage_specification = true,
+      declaration_list = true,
+      class_interface = true,
+      class_implementation = true,
+      implementation_definition = true,
+      protocol_declaration = true,
+      qualified_protocol_interface_declaration = true,
+    },
 
     import_paths = function(text)
       -- `@import Foundation.Network;` — strip the directive and semicolon,
