@@ -18,13 +18,8 @@ return function(_U)
     TYPEDEF_BODIES[i] = ("(type_definition type: %s)"):format(body)
   end
 
-  -- A method's selector is split across identifiers and method_parameter nodes.
-  -- Capture the first identifier as @name and the rest as @context so the
-  -- skeleton shows the full selector.
   local METHOD_SIG = [[
-    ["+" "-"] @context (method_type)? @context
-    . (identifier) @name (method_parameter)* @context
-    (identifier)* @context
+    (method_type) @context . (identifier) @name
   ]]
 
   return {
@@ -58,16 +53,16 @@ return function(_U)
       (class_implementation "@implementation" @context . (identifier) @name superclass: (_)? @context category: (_)? @context) @definition.impl
       (class_declaration "@" @context "class" @context . (identifier) @name) @definition.type
 
-      (protocol_declaration "@protocol" @context . (identifier) @name protocol_reference_list: (_)? @context) @definition.trait
+      (protocol_declaration "@protocol" @context . (identifier) @name (protocol_reference_list)? @context) @definition.trait
       (protocol_forward_declaration "@protocol" @context . (identifier) @name) @definition.trait
 
-      (property_declaration "@property" @context (struct_declaration (struct_declarator declarator: (identifier) @name)) @context) @definition.field
-      (property_declaration "@property" @context (struct_declaration (struct_declarator declarator: (pointer_declarator declarator: (identifier) @name))) @context) @definition.field
+      (property_declaration "@property" @context (struct_declaration (struct_declarator (identifier) @name)) @context) @definition.field
+      (property_declaration "@property" @context (struct_declaration (struct_declarator (pointer_declarator declarator: (identifier) @name))) @context) @definition.field
 
       (method_declaration %s) @definition.method
-      (method_definition %s body: (_)) @definition.method
+      (method_definition %s) @definition.method
 
-      (compatibility_alias_declaration "@compatibility_alias" @context class: (identifier) @context alias: (identifier) @name) @definition.type
+      (compatibility_alias_declaration "@compatibility_alias" @context class: (identifier) @name alias: (identifier) @context) @definition.type
 
       (struct_specifier "struct" @context name: (_)? @name) @definition.type
       (union_specifier "union" @context name: (_)? @name) @definition.type
