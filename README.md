@@ -1,28 +1,39 @@
 # maki-index-objc
 
-Objective-C index support for [maki](https://github.com/maki). Adds a compact
-skeleton of `.m`, `.mm`, and `.h` files: classes, protocols, methods,
+Objective-C index support for [maki](https://github.com/maki). It adds a compact
+skeleton for `.m`, `.mm`, and `.h` files, including classes, protocols, methods,
 properties, C functions, typedefs, enums, and preprocessor directives.
 
 ## Install
 
+Add the package to `~/.config/maki/init.lua`:
+
 ```lua
--- in ~/.config/maki/init.lua
-maki.pack.add({ { name = "maki-index-objc", src = "git@git.clee.sh:clee/maki-index-objc" } })
+maki.pack.add({
+  {
+    name = "maki-index-objc",
+    src = "https://github.com/clee/maki-index-objc",
+    version = "main",
+  },
+})
 ```
 
-Then `/reload`.
+Then run `/reload` and approve the requested `fs_read` and `run` permissions.
+To check the package, run:
+
+```sh
+maki index path/to/File.m
+```
 
 ## What it indexes
 
-- `@interface Class : Superclass` / `@implementation Class` → classes and impls
-- `@protocol Proto` → traits
-- `- (ret)method` / `+ (ret)method` → instance and class methods
-- `@property (...) Type name;` → fields
-- `@compatibility_alias Alias = Class;` → type aliases
-- C constructs: functions, structs, enums, typedefs, `#define`, `#import`
-- `@import Module.SubModule;` → imports
+- `@interface` and `@implementation` declarations
+- `@protocol` declarations
+- Instance and class methods
+- Properties and compatibility aliases
+- C functions, structs, enums, typedefs, macros, and imports
 
 ## License
 
-MIT. Ships the `tree-sitter-objc` grammar (MIT) compiled to Wasm.
+MIT. The bundled `tree-sitter-objc` grammar is also MIT licensed. See
+`parser/objc.LICENSE`.
